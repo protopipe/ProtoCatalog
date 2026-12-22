@@ -1,6 +1,6 @@
-site_name: Protopipe Scaffold
-site_description: Polyglot scaffold aligned with Protopipe Noesis guidelines
-repo_url: https://github.com/protopipe/scaffold
+site_name: ProtoCatalog
+site_description: Versioned product behaviour, contracts and verification evidence
+repo_url: https://github.com/protopipe/ProtoCatalog
 docs_dir: .
 site_dir: /tmp/protopipe-scaffold-site
 
@@ -11,6 +11,8 @@ nav:
   - Home: README.md
   - Architecture:
       - Overview: doc/arc42/README.md
+      - Behaviour ownership: doc/arc42/concepts/behaviour-ownership.md
+      - Compatibility and evidence: doc/arc42/concepts/compatibility-evidence.md
   - Decisions:
       - ADR Index: doc/adr/README.md
       - "0001: Scaffold as Project Basis": doc/adr/0001-use-this-scaffold-as-project-basis.md
@@ -20,6 +22,9 @@ nav:
       - "0005: WireMock": doc/adr/0005-use-wiremock-for-http-dependency-tests.md
       - "0006: Cucumber": doc/adr/0006-use-cucumber-for-blackbox-acceptance-tests.md
       - "0007: k6": doc/adr/0007-use-k6-for-load-feedback.md
+      - "0008: Copier versioning": doc/adr/0008-version-project-generation-with-copier.md
+      - "0009: Bootstrap ProtoCatalog": doc/adr/0009-bootstrap-protocatalog-from-scaffold.md
+      - "0010: Contract verification evaluation (Proposed)": doc/adr/0010-evaluate-behaviour-derived-contract-verification.md
   - Agents:
       - Overview: agents/README.md
       - Project Guidelines: agents/project-guidelines.md
