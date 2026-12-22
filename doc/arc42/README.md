@@ -129,3 +129,17 @@ No numeric product targets have yet been agreed.
 | Release unit | Independently versioned and deployable component |
 | Compatibility | Scope-limited assessment of an exact build combination against a contract revision |
 | Readiness | Projection of applicable evidence against explicitly required obligations, not release authorization |
+
+## Accepted first slice — CI publication
+
+The [CI publication decision](../adr/0011-order-ci-publications-by-catalog-acceptance.md)
+narrows the earlier proposed source-discovery and historical-evidence design.
+The first ingestion path is a provider-neutral notifier container run at CI
+start and after tests. Both calls are required CI gates.
+
+Catalog acceptance order selects the current publication per repository and
+branch. Unknown is retained until current evidence arrives. No deadline infers
+failure. Only the latest report is retained permanently. Minimal start identity
+records prevent duplicate delivery from resurrecting old publications.
+Earlier historical evidence and branch-comparison concepts remain future
+proposals and are not capabilities of this first slice.

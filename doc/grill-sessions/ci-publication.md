@@ -22,18 +22,32 @@ across repositories independently of the Git hosting provider.
 - Future intermediate updates may extend the protocol.
 - Physical worker topology, storage and transport choices remain open.
 
-## Open acceptance question
+## Accepted ordering and retention
 
-If a build fails before producing Cucumber reports, should the final
-publication accept the known pipeline failure and available feature files,
-while showing verification evidence as missing?
+Catalog atomically orders first accepted starts per repository and branch.
+The source commit SHA identifies content and never determines order.
+A start identity contains the CI source, run and attempt within that repository.
+A duplicate start returns its original tracking identifier without changing
+which publication is current. Concurrent first starts receive distinct
+sequence numbers in Catalog acceptance order.
 
-## Proposed reliability behavior
+A new attempt becomes current with an unknown result, even for the same SHA.
+Only the current tracking identifier may update the branch result.
+A late report from an older publication cannot replace current state.
+Only the latest publication report is retained permanently. Keep minimal
+deduplication identities separately so a delayed retry cannot resurrect an
+old publication. Cleanup policy and capacity limits belong in design.
 
-Retrying delivery should not duplicate a publication or its evidence.
-Repeated start calls for the same run attempt should return the same tracking
-identifier. A new run attempt must retain a separate identity.
-These examples require final acceptance during discovery.
+If compilation stops before verification evidence exists, retain unknown.
+No synthetic failed test result is published. Both notifier calls remain
+required CI gates whenever they execute.
+
+## Remaining design work
+
+Agree on bounded retry settings, payload limits, authentication, persistence,
+acknowledgement semantics and measurable registration/report targets.
+Intermediate updates and report format adapters can extend the protocol.
+No product implementation has started.
 
 ## Scope
 
