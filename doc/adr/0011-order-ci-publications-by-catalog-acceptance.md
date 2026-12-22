@@ -30,6 +30,9 @@ Retain only the current publication report permanently. Retain the minimal
 identities required for deduplication separately from report payloads.
 The retention implementation and bounds remain to be designed.
 
+Malformed reports are rejected with a validation error. Rejection leaves
+the current publication unchanged and makes the notifier CI step exit nonzero.
+
 ## Consequences
 
 First delivery order determines current state, including a delayed first start.

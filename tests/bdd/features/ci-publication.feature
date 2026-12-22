@@ -87,3 +87,12 @@ Feature: CI verification publication
       Given CI report publication receives no acknowledgement
       When the notifier exhausts its configured retry bound
       Then the CI step exits nonzero
+
+  Rule: Malformed reports cannot change publication state.
+
+    Example: A current publication receives a malformed report
+      Given a current publication with an unknown verification result
+      When the notifier submits a malformed report
+      Then Catalog rejects the report with a validation error
+      And current publication state is unchanged
+      And the notifier CI step exits nonzero

@@ -54,3 +54,9 @@ No product implementation has started.
 The initial repository-pull discovery proposal has evolved into CI publication.
 Provider-specific repository enumeration and Cockpit integration are deferred.
 No product implementation has started.
+
+## Accepted report validation
+
+Reject malformed reports with a validation error. Leave current state unchanged
+and make the notifier step fail visibly. Invalid content is not an acknowledged
+publication. Transport retries cannot turn malformed content into valid evidence.
